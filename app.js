@@ -83,7 +83,7 @@ class EnhancedPillDashboard {
     
     // 🤖 ML
     fetchMLPrediction() {
-        fetch('http://127.0.0.1:5000/predict')
+        fetch('https://pill-reminder-ml.onrender.com/predict')
             .then(res => res.json())
             .then(data => {
                 this.mlPrediction = data.predicted_delay;
