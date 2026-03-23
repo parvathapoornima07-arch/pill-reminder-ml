@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Enhanced Pill Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="dashboard-container">
+
+<header class="dashboard-header">
+    <div class="header-content">
+        <h1 class="dashboard-title">💊 Pill Dashboard</h1>
+        <div class="current-time">
+            <div id="currentTime" class="time-display"></div>
+            <div id="currentDate" class="date-display"></div>
+        </div>
+    </div>
+</header>
+
+<main class="dashboard-main">
+
+<!-- STATUS CARDS -->
+<section class="status-cards-grid">
+
+<div class="status-card">
+    <div class="card-icon">⏰</div>
+    <div>
+        <h3>Next Dose</h3>
+        <div id="nextReminder" class="card-value">--</div>
+    </div>
+</div>
+
+<div class="status-card">
+    <div class="card-icon">📊</div>
+    <div>
+        <h3>Adherence</h3>
+        <div id="adherenceScore" class="card-value">--%</div>
+    </div>
+</div>
+
+<div class="status-card">
+    <div class="card-icon">📉</div>
+    <div>
+        <h3>Avg Delay</h3>
+        <div id="avgDelay" class="card-value">--</div>
+    </div>
+</div>
+
+<div class="status-card">
+    <div class="card-icon">🕒</div>
+    <div>
+        <h3>Last Dose</h3>
+        <div id="lastDoseTime" class="card-value">--</div>
+    </div>
+</div>
+
+<!-- 🤖 ML -->
+<div class="status-card">
+    <div class="card-icon">🤖</div>
+    <div>
+        <h3>AI Prediction</h3>
+        <div id="mlPrediction" class="card-value">-- min</div>
+    </div>
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+<section>
+<h2>📅 Timeline</h2>
+<div id="timelineContainer"></div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section>
+<h2>💡 Recommendations</h2>
+<div id="adherenceSuggestions"></div>
+</section>
+
+</main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
