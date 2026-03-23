@@ -1,12 +1,15 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 import random
+import os
 
 app = Flask(__name__)
+CORS(app)  # ✅ Needed for frontend connection
 
 # -----------------------------
-# Dummy training data (replace later with real data)
+# Dummy training data
 # -----------------------------
 data = pd.DataFrame({
     'hour': [8, 12, 19, 8, 12, 19, 8, 12],
@@ -22,11 +25,17 @@ model = LinearRegression()
 model.fit(X, y)
 
 # -----------------------------
-# API Endpoint
+# Home route (important for Render)
+# -----------------------------
+@app.route('/')
+def home():
+    return "ML API is running 🚀"
+
+# -----------------------------
+# Prediction API
 # -----------------------------
 @app.route('/predict')
 def predict():
-    # Simulated real-time input
     hour = random.choice([8, 12, 19])
     day = random.randint(1, 7)
     prev_delay = random.randint(5, 60)
@@ -41,5 +50,8 @@ def predict():
     })
 
 # -----------------------------
+# Render-compatible run
+# -----------------------------
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))  # ✅ required for deployment
+    app.run(host='0.0.0.0', port=port)
